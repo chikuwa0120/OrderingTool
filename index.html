@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公司內部點餐工具</title>
+  <!-- 引入現代字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="all.css">
+</head>
+<body>
+  <!-- 浮動提示訊息 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 全局載入遮罩 -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <div class="loading-text">載入中...</div>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1>🍔 內部點餐工具</h1>
+      <div id="user-info" class="user-info hidden">
+        <span id="user-name"></span>
+        <span id="user-role" class="badge"></span>
+        <button id="btn-logout" class="btn-outline btn-small">登出</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 登入區塊 -->
+      <section id="login-section" class="section-card login-card">
+        <h2>歡迎使用</h2>
+        <p>請登入您的 Google 帳號以進行點餐或管理</p>
+        <button id="btn-google-login" class="btn-google">
+          <svg class="google-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+          使用 Google 帳號登入
+        </button>
+      </section>
+
+      <!-- 未授權提示區塊 -->
+      <section id="unauthorized-section" class="section-card hidden">
+        <h2>未獲授權</h2>
+        <p>抱歉，您的 Email 尚未被加入系統白名單，無法使用此服務。</p>
+        <p>如有問題請聯絡系統管理員。</p>
+      </section>
+
+      <!-- 主要應用區塊 -->
+      <div id="main-content" class="hidden">
+        
+        <!-- 管理員專區 -->
+        <section id="admin-section" class="section-card admin-card hidden">
+          <div class="section-header">
+            <h2>🛠️ 管理員專區</h2>
+            <button id="btn-clear-orders" class="btn-danger btn-small">清空所有點餐紀錄</button>
+          </div>
+          <div class="admin-controls">
+            <h3>設定今日開放餐廳</h3>
+            <div id="restaurant-checkboxes" class="checkbox-group">
+              <!-- 動態載入餐廳選單 -->
+            </div>
+            <button id="btn-save-restaurants" class="btn-primary">儲存今日餐廳設定</button>
+          </div>
+        </section>
+
+        <!-- 點餐區塊 -->
+        <section id="order-section" class="section-card">
+          <h2>🍽️ 今日餐點</h2>
+          <div id="empty-menu-message" class="hidden empty-state">
+            今日尚未設定任何餐廳。
+          </div>
+          <div id="menu-container" class="menu-grid">
+            <!-- 動態載入餐點卡片 -->
+          </div>
+        </section>
+
+        <!-- 訂單確認區塊 -->
+        <section id="summary-section" class="section-card">
+          <div class="section-header">
+            <h2>📋 今日訂單清單</h2>
+            <button id="btn-copy-orders" class="btn-secondary btn-small">一鍵複製</button>
+          </div>
+          <div class="table-responsive">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>時間</th>
+                  <th>訂購人</th>
+                  <th>餐廳</th>
+                  <th>餐點內容</th>
+                  <th>金額</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <!-- 動態載入訂單 -->
+              </tbody>
+            </table>
+          </div>
+          <div class="total-summary">
+            總金額：<span id="total-amount" class="highlight">0</span> 元
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- 引入 Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- 引入主要邏輯 -->
+  <script src="all.js"></script>
+</body>
+</html>
