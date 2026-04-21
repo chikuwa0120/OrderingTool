@@ -1,11 +1,17 @@
 :root {
-  --primary-color: #3b82f6;
-  --primary-hover: #2563eb;
-  --danger-color: #ef4444;
-  --danger-hover: #dc2626;
+  /* 橘色主題 */
+  --primary-color: #f97316;
+  --primary-hover: #ea6c0a;
+  --primary-light: #fff7ed;
+  --primary-border: #fed7aa;
+  /* 危險操作用深橘/紅橘 */
+  --danger-color: #dc6803;
+  --danger-hover: #b45309;
+  /* 次要按鈕 (灰) */
   --secondary-color: #6b7280;
   --secondary-hover: #4b5563;
-  --bg-color: #f9fafb;
+  /* 版面 */
+  --bg-color: #fafafa;
   --card-bg: #ffffff;
   --text-main: #111827;
   --text-muted: #6b7280;
@@ -39,14 +45,14 @@ body {
   padding: 20px;
 }
 
-/* Header */
+/* ───────── Header ───────── */
 .app-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 2px solid var(--border-color);
+  border-bottom: 2px solid var(--primary-border);
 }
 
 .app-header h1 {
@@ -64,13 +70,70 @@ body {
 .badge {
   background-color: var(--primary-color);
   color: white;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-/* Cards */
+/* ───────── Tab 導覽列 ───────── */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 0;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 6px 6px 0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.tab-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* 管理 Tab 用橘紅色區別 */
+.tab-btn--admin {
+  color: var(--danger-color);
+}
+.tab-btn--admin:hover {
+  background-color: #fff3e0;
+  color: var(--danger-hover);
+}
+.tab-btn--admin.active {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+/* ───────── Tab 內容面板 ───────── */
+.tab-panel {
+  border-radius: 0 0 var(--radius) var(--radius) !important;
+  margin-top: 0 !important;
+}
+
+/* ───────── Cards ───────── */
 .section-card {
   background-color: var(--card-bg);
   border-radius: var(--radius);
@@ -81,8 +144,8 @@ body {
 }
 
 .admin-card {
-  border: 2px dashed #f87171;
-  background-color: #fef2f2;
+  border: 2px dashed var(--primary-border);
+  background-color: var(--primary-light);
 }
 
 .section-header {
@@ -92,7 +155,7 @@ body {
   margin-bottom: 16px;
 }
 
-/* Buttons */
+/* ───────── Buttons ───────── */
 button {
   cursor: pointer;
   font-family: inherit;
@@ -171,7 +234,7 @@ button:disabled {
   height: 20px;
 }
 
-/* Login section */
+/* ───────── Login ───────── */
 .login-card {
   text-align: center;
   padding: 48px 24px;
@@ -184,7 +247,7 @@ button:disabled {
   margin-bottom: 24px;
 }
 
-/* Forms & Inputs */
+/* ───────── Forms & Inputs ───────── */
 .checkbox-group {
   display: flex;
   flex-wrap: wrap;
@@ -202,6 +265,7 @@ button:disabled {
   width: 18px;
   height: 18px;
   cursor: pointer;
+  accent-color: var(--primary-color);
 }
 
 input[type="text"] {
@@ -216,14 +280,15 @@ input[type="text"] {
 }
 input[type="text"]:focus {
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
 }
 
-/* Menu Grid */
+/* ───────── Menu Grid ───────── */
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 16px;
+  margin-top: 16px;
 }
 
 .menu-item {
@@ -239,6 +304,7 @@ input[type="text"]:focus {
 .menu-item:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
+  border-color: var(--primary-border);
 }
 
 .menu-item-header {
@@ -259,9 +325,10 @@ input[type="text"]:focus {
   font-weight: 700;
   color: var(--primary-color);
   font-size: 1.1rem;
+  white-space: nowrap;
 }
 
-/* Table */
+/* ───────── Table ───────── */
 .table-responsive {
   overflow-x: auto;
 }
@@ -276,12 +343,12 @@ input[type="text"]:focus {
   border-bottom: 1px solid var(--border-color);
 }
 .orders-table th {
-  background-color: var(--bg-color);
+  background-color: var(--primary-light);
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--primary-hover);
 }
 .orders-table tbody tr:hover {
-  background-color: var(--bg-color);
+  background-color: var(--primary-light);
 }
 
 .total-summary {
@@ -295,13 +362,34 @@ input[type="text"]:focus {
   font-size: 1.25rem;
 }
 
-/* Toast Notification */
+/* ───────── Admin Section ───────── */
+.admin-controls {
+  margin-bottom: 24px;
+}
+.admin-controls h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+.admin-danger-zone {
+  padding-top: 20px;
+  border-top: 1px dashed var(--primary-border);
+}
+.admin-danger-zone h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--danger-color);
+  margin-bottom: 12px;
+}
+
+/* ───────── Toast ───────── */
 .toast {
   position: fixed;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #333;
+  background-color: #1f2937;
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
@@ -309,16 +397,17 @@ input[type="text"]:focus {
   z-index: 1000;
   transition: opacity 0.3s;
   text-align: center;
+  border-left: 4px solid var(--primary-color);
 }
 
-/* Loading Overlay */
+/* ───────── Loading Overlay ───────── */
 .loading-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.85);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -328,7 +417,7 @@ input[type="text"]:focus {
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid var(--border-color);
+  border: 4px solid var(--primary-border);
   border-top-color: var(--primary-color);
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -341,10 +430,10 @@ input[type="text"]:focus {
 .empty-state {
   text-align: center;
   color: var(--text-muted);
-  padding: 32px 0;
+  padding: 40px 0;
 }
 
-/* Responsive */
+/* ───────── Responsive ───────── */
 @media (max-width: 600px) {
   .app-header {
     flex-direction: column;
@@ -355,5 +444,9 @@ input[type="text"]:focus {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+  .tab-btn {
+    font-size: 0.8rem;
+    padding: 8px 10px;
   }
 }

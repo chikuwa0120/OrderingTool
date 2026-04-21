@@ -27,7 +27,12 @@ const els = {
   btnLogout: document.getElementById('btn-logout'),
   btnGoogleLogin: document.getElementById('btn-google-login'),
 
-  adminSection: document.getElementById('admin-section'),
+  // Tab 導覽相關
+  tabBtns: document.querySelectorAll('.tab-btn'),
+  tabAdminBtn: document.getElementById('tab-btn-admin'),
+  tabPanels: document.querySelectorAll('.tab-panel'),
+
+  // 管理員功能
   restaurantCheckboxes: document.getElementById('restaurant-checkboxes'),
   btnSaveRestaurants: document.getElementById('btn-save-restaurants'),
   btnClearOrders: document.getElementById('btn-clear-orders'),
@@ -72,7 +77,26 @@ window.onload = function () {
 
   // 綁定複製功能
   els.btnCopyOrders.addEventListener('click', copyOrdersToClipboard);
+
+  // 綁定 Tab 切換
+  els.tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
 };
+
+// Tab 切換函式
+function switchTab(targetTab) {
+  // 更新 Tab 按鈕狀態
+  els.tabBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === targetTab);
+  });
+  // 顯示對應面板，隱藏其他面板
+  els.tabPanels.forEach(panel => {
+    const isTarget = panel.id === `tab-${targetTab}`;
+    panel.classList.toggle('hidden', !isTarget);
+    panel.classList.toggle('active', isTarget);
+  });
+}
 
 // 取得 Token 後的處理
 async function handleAuthSuccess() {
@@ -98,11 +122,11 @@ async function handleAuthSuccess() {
       els.userName.textContent = currentUser.name;
       els.userRole.textContent = currentUser.role;
 
-      // 若為管理員則顯示管理員專區
+      // 若為管理員則顯示管理員 Tab 按鈕
       if (currentUser.role === '管理員') {
-        els.adminSection.classList.remove('hidden');
+        els.tabAdminBtn.classList.remove('hidden');
       } else {
-        els.adminSection.classList.add('hidden');
+        els.tabAdminBtn.classList.add('hidden');
       }
 
       showToast('登入成功！');
@@ -128,7 +152,9 @@ function logout() {
   els.unauthSection.classList.add('hidden');
   els.mainContent.classList.add('hidden');
   els.userInfo.classList.add('hidden');
-  els.adminSection.classList.add('hidden');
+  // 隱藏管理員 Tab，並重置 Tab 到「點餐」頁
+  els.tabAdminBtn.classList.add('hidden');
+  switchTab('order');
 }
 
 // ==============================

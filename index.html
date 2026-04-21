@@ -48,35 +48,28 @@
 
       <!-- 主要應用區塊 -->
       <div id="main-content" class="hidden">
-        
-        <!-- 管理員專區 -->
-        <section id="admin-section" class="section-card admin-card hidden">
-          <div class="section-header">
-            <h2>🛠️ 管理員專區</h2>
-            <button id="btn-clear-orders" class="btn-danger btn-small">清空所有點餐紀錄</button>
-          </div>
-          <div class="admin-controls">
-            <h3>設定今日開放餐廳</h3>
-            <div id="restaurant-checkboxes" class="checkbox-group">
-              <!-- 動態載入餐廳選單 -->
-            </div>
-            <button id="btn-save-restaurants" class="btn-primary">儲存今日餐廳設定</button>
-          </div>
-        </section>
 
-        <!-- 點餐區塊 -->
-        <section id="order-section" class="section-card">
+        <!-- Tab 導覽列 -->
+        <nav class="tab-nav">
+          <button class="tab-btn active" data-tab="order">🍽️ 點餐</button>
+          <button class="tab-btn" data-tab="summary">📋 訂單</button>
+          <!-- 管理按鈕由 JS 控制是否顯示 -->
+          <button class="tab-btn tab-btn--admin hidden" data-tab="admin" id="tab-btn-admin">🛠️ 管理</button>
+        </nav>
+
+        <!-- Tab 內容：點餐 -->
+        <section id="tab-order" class="tab-panel section-card active">
           <h2>🍽️ 今日餐點</h2>
           <div id="empty-menu-message" class="hidden empty-state">
-            今日尚未設定任何餐廳。
+            今日尚未設定任何餐廳，請管理員至「管理」頁面設定。
           </div>
           <div id="menu-container" class="menu-grid">
             <!-- 動態載入餐點卡片 -->
           </div>
         </section>
 
-        <!-- 訂單確認區塊 -->
-        <section id="summary-section" class="section-card">
+        <!-- Tab 內容：訂單 -->
+        <section id="tab-summary" class="tab-panel section-card hidden">
           <div class="section-header">
             <h2>📋 今日訂單清單</h2>
             <button id="btn-copy-orders" class="btn-secondary btn-small">一鍵複製</button>
@@ -100,6 +93,21 @@
           </div>
           <div class="total-summary">
             總金額：<span id="total-amount" class="highlight">0</span> 元
+          </div>
+        </section>
+
+        <!-- Tab 內容：管理 (管理員專用) -->
+        <section id="tab-admin" class="tab-panel section-card admin-card hidden">
+          <div class="admin-controls">
+            <h3>設定今日開放餐廳</h3>
+            <div id="restaurant-checkboxes" class="checkbox-group">
+              <!-- 動態載入餐廳選單 -->
+            </div>
+            <button id="btn-save-restaurants" class="btn-primary">儲存今日餐廳設定</button>
+          </div>
+          <div class="admin-danger-zone">
+            <h3>危險操作</h3>
+            <button id="btn-clear-orders" class="btn-danger">清空所有點餐紀錄</button>
           </div>
         </section>
 
